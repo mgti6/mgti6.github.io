@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nicolas Morganti — Quant & Risk</title>
+  <meta name="description" content="Portfolio of Nicolas Morganti — MSc Applied Mathematics & Quantitative Finance. Option pricing, risk models, machine learning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="header.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="logo">NM<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero container">
+      <p class="eyebrow mono">Quant &amp; Risk Analytics</p>
+      <h1>Nicolas Morganti</h1>
+      <p class="lead">
+        MSc in Applied Mathematics &amp; Quantitative Finance. I build pricing models,
+        risk measures and machine-learning pipelines in Python — from first principles.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">See my projects</a>
+        <a class="btn" href="https://github.com/mgti6" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/nicolas-morganti" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section container">
+      <h2 class="section-title"><span class="mono">01</span> About</h2>
+      <div class="about-grid">
+        <p>
+          I'm a quantitative finance student with hands-on experience in market risk.
+          During my internship as a <strong>Quant Risk Analyst at the CSSF</strong> (Luxembourg's
+          financial regulator) I worked on risk analytics and reporting.
+        </p>
+        <p>
+          My current focus is on <strong>derivatives pricing</strong>, <strong>Value-at-Risk
+          toolkits and backtesting</strong>, algorithmic trading and <strong>machine learning</strong>.
+          I like implementing things from scratch to really understand them.
+        </p>
+        <ul class="facts">
+          <li><span>Education</span>MSc Applied Maths &amp; Quant Finance</li>
+          <li><span>Experience</span>Quant Risk Analyst Intern — CSSF, Luxembourg</li>
+          <li><span>Languages</span>French (native) · English (professional)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section container">
+      <h2 class="section-title"><span class="mono">02</span> Projects</h2>
+      <div class="projects">
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">Deep Learning</span>
+            <span class="wip mono">in progress</span>
+            <a class="card-link" href="https://github.com/mgti6/ML-projects/blob/main/deep/keras/01_perceptron_shapes.ipynb" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Deep Learning with Keras</h3>
+          <p>From the perceptron to multilayer networks with TensorFlow/Keras: an MLP regressor
+            on California Housing and a Fashion-MNIST image classifier built with the Sequential API,
+            with training and validation curves.</p>
+          <ul class="stack mono"><li>TensorFlow</li><li>Keras</li><li>scikit-learn</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">Machine Learning</span>
+            <a class="card-link" href="https://github.com/mgti6/ML-projects" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Credit Scoring &amp; ML Projects</h3>
+          <p>Default-risk prediction with custom sklearn preprocessing, logistic regression,
+            gradient boosting and stacking (<strong>ROC AUC 0.868</strong>), plus regression pipelines,
+            clustering and neural networks built from scratch in NumPy.</p>
+          <ul class="stack mono"><li>scikit-learn</li><li>NumPy</li><li>Jupyter</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">Derivatives</span>
+            <a class="card-link" href="https://github.com/mgti6/option-pricing-models" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Option Pricing Models</h3>
+          <p>European options priced three ways — closed-form Black-Scholes, Monte Carlo
+            path simulation and a recombining Binomial Tree with backward induction — and compared.</p>
+          <ul class="stack mono"><li>Python</li><li>NumPy</li><li>SciPy</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">App</span>
+            <a class="card-link" href="https://github.com/mgti6/streamlit-app-Option-Pricing" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Option Pricing App</h3>
+          <p>Interactive Streamlit app to price options with Black-Scholes, Binomial Tree and
+            Monte Carlo, adjusting spot, strike, volatility, rate and maturity in real time.</p>
+          <ul class="stack mono"><li>Python</li><li>Streamlit</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">Market Risk</span>
+            <a class="card-link" href="https://github.com/mgti6/Value-at-Risk-Variance-Covariance-Backtest" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Value-at-Risk Backtest</h3>
+          <p>1-day 99% VaR of an AAPL / MSFT / GOOGL portfolio using the variance-covariance
+            method with a 250-day rolling window, plus an exception-based backtest following Hull.</p>
+          <ul class="stack mono"><li>Python</li><li>pandas</li><li>yfinance</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <span class="tag">Quant Foundations</span>
+            <a class="card-link" href="https://github.com/mgti6/quant-finance" target="_blank" rel="noopener" aria-label="Open on GitHub">↗</a>
+          </div>
+          <h3>Quant Finance Notebooks</h3>
+          <p>Core building blocks with NumPy only: a linear congruential generator, inverse
+            transform sampling, and log vs. absolute returns on Saint-Gobain stock data.</p>
+          <ul class="stack mono"><li>NumPy</li><li>Matplotlib</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <h2 class="section-title"><span class="mono">03</span> Skills</h2>
+      <div class="skills">
+        <div>
+          <h3>Languages &amp; tools</h3>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>R</li><li>Matlab</li><li>Power BI (M / DAX)</li><li>Git / GitHub</li></ul>
+        </div>
+        <div>
+          <h3>Python stack</h3>
+          <ul class="chips"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>TensorFlow / Keras</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
+        </div>
+        <div>
+          <h3>Finance</h3>
+          <ul class="chips"><li>Derivatives pricing</li><li>Value-at-Risk</li><li>Backtesting</li><li>Monte Carlo</li><li>Credit risk</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container contact">
+      <h2 class="section-title"><span class="mono">04</span> Contact</h2>
+      <p class="lead">Open to quant, risk and data roles. Feel free to reach out.</p>
+      <a class="btn btn-primary" href="mailto:nicolas.morganti4@gmail.com">nicolas.morganti4@gmail.com</a>
+    </section>
+
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> Nicolas Morganti</p>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
