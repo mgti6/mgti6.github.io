@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nicolas Morganti — Quant & Risk</title>
-  <meta name="description" content="Portfolio of Nicolas Morganti — MSc Applied Mathematics & Quantitative Finance. Option pricing, risk models, machine learning.">
+  <title>Nicolas Morganti — Machine Learning &amp; Quant</title>
+  <meta name="description" content="Portfolio of Nicolas Morganti — machine learning, deep learning and quantitative finance projects in Python.">
   <!-- Link preview (LinkedIn, etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mgti6.github.io/">
@@ -15,12 +15,25 @@
   <meta property="og:image:height" content="627">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="author" content="Nicolas Morganti">
+  <meta name="theme-color" content="#0b0e0e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e0e'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23ececea'%3ENM%3C/text%3E%3Ccircle cx='50' cy='44' r='4' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <script>
+    // Apply saved theme before paint (dark by default)
+    (function () {
+      var t = 'dark';
+      try { t = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="header.css">
 </head>
 <body>
+
+  <div class="bg" aria-hidden="true"></div>
 
   <header class="site-header">
     <nav class="nav container">
@@ -31,39 +44,57 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
     </nav>
   </header>
 
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero container">
-      <p class="eyebrow mono">Quant &amp; Risk Analytics</p>
-      <h1>Nicolas Morganti</h1>
-      <p class="lead">
-        MSc in Applied Mathematics &amp; Quantitative Finance. I build pricing models,
-        risk measures and machine-learning pipelines in Python — from first principles.
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#projects">See my projects</a>
-        <a class="btn" href="https://github.com/mgti6" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/nicolas-morganti" target="_blank" rel="noopener">LinkedIn</a>
+    <section class="hero">
+      <canvas id="paths" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <p class="status mono"><span class="dot"></span> Currently: deep learning with Keras</p>
+        <p class="eyebrow mono">Machine Learning &amp; Quant</p>
+        <h1>Nicolas <span class="grad">Morganti</span></h1>
+        <p class="lead">
+          MSc in Applied Mathematics &amp; Quantitative Finance. I build machine-learning
+          and deep-learning models in Python, with a solid background in pricing and risk —
+          and I like to understand things from first principles.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">See my projects <span aria-hidden="true">→</span></a>
+          <a class="btn" href="https://github.com/mgti6" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://linkedin.com/in/nicolas-morganti" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico-fill"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <p class="hero-caption mono" aria-hidden="true">↳ background: Monte Carlo paths, Euler–Maruyama scheme, dS = rS dt + σS dW</p>
       </div>
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section container">
-      <h2 class="section-title"><span class="mono">01</span> About</h2>
+    <section id="about" class="section container reveal">
+      <h2 class="section-title"><span class="num mono">01</span> About</h2>
       <div class="about-grid">
         <p>
-          I'm a quantitative finance student with hands-on experience in market risk.
-          During my internship as a <strong>Quant Risk Analyst at the CSSF</strong> (Luxembourg's
-          financial regulator) I worked on risk analytics and reporting.
+          I'm an applied-maths and quantitative finance student moving towards
+          <strong>machine learning</strong>. During my internship as a
+          <strong>Quant Risk Analyst at the CSSF</strong> (Luxembourg's financial regulator)
+          I worked on risk analytics and reporting.
         </p>
         <p>
-          My current focus is on <strong>derivatives pricing</strong>, <strong>Value-at-Risk
-          toolkits and backtesting</strong>, algorithmic trading and <strong>machine learning</strong>.
-          I like implementing things from scratch to really understand them.
+          Today I focus on <strong>deep learning with TensorFlow/Keras</strong>,
+          <strong>supervised learning</strong> and <strong>survival analysis</strong>, while
+          keeping a foot in derivatives pricing and risk. I like implementing things from scratch
+          to really understand them.
         </p>
         <ul class="facts">
           <li><span>Education</span>MSc Applied Maths &amp; Quant Finance</li>
@@ -74,11 +105,11 @@
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects" class="section container">
-      <h2 class="section-title"><span class="mono">02</span> Projects</h2>
+    <section id="projects" class="section container reveal">
+      <h2 class="section-title"><span class="num mono">02</span> Projects</h2>
       <div class="projects">
 
-        <article class="card">
+        <article class="card featured">
           <div class="card-top">
             <span class="tag">Deep Learning</span>
             <span class="wip mono">in progress</span>
@@ -151,37 +182,140 @@
     </section>
 
     <!-- SKILLS -->
-    <section id="skills" class="section container">
-      <h2 class="section-title"><span class="mono">03</span> Skills</h2>
+    <section id="skills" class="section container reveal">
+      <h2 class="section-title"><span class="num mono">03</span> Skills</h2>
       <div class="skills">
-        <div>
+        <div class="skill-group">
+          <h3>Machine learning</h3>
+          <ul class="chips"><li>TensorFlow / Keras</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li><li>Seaborn</li></ul>
+        </div>
+        <div class="skill-group">
           <h3>Languages &amp; tools</h3>
-          <ul class="chips"><li>Python</li><li>SQL</li><li>R</li><li>Matlab</li><li>Power BI (M / DAX)</li><li>Git / GitHub</li></ul>
+          <ul class="chips"><li>Python</li><li>SQL</li><li>Power BI (M / DAX)</li><li>Git / GitHub</li><li>Streamlit</li></ul>
         </div>
-        <div>
-          <h3>Python stack</h3>
-          <ul class="chips"><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>TensorFlow / Keras</li><li>Matplotlib</li><li>Seaborn</li><li>Streamlit</li></ul>
-        </div>
-        <div>
-          <h3>Finance</h3>
-          <ul class="chips"><li>Derivatives pricing</li><li>Value-at-Risk</li><li>Backtesting</li><li>Monte Carlo</li><li>Credit risk</li></ul>
+        <div class="skill-group">
+          <h3>Quant &amp; statistics</h3>
+          <ul class="chips"><li>Derivatives pricing</li><li>Monte Carlo</li><li>Value-at-Risk</li><li>Backtesting</li><li>Credit risk</li><li>Survival analysis</li></ul>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section container contact">
-      <h2 class="section-title"><span class="mono">04</span> Contact</h2>
-      <p class="lead">Open to quant, risk and data roles. Feel free to reach out.</p>
-      <a class="btn btn-primary" href="mailto:nicolas.morganti4@gmail.com">nicolas.morganti4@gmail.com</a>
+    <section id="contact" class="section container reveal">
+      <div class="contact-box">
+        <h2 class="section-title"><span class="num mono">04</span> Contact</h2>
+        <p class="lead">Open to machine learning, data and quant roles. Feel free to reach out.</p>
+        <a class="btn btn-primary" href="mailto:nicolas.morganti4@gmail.com">nicolas.morganti4@gmail.com</a>
+      </div>
     </section>
 
   </main>
 
   <footer class="footer container">
     <p>© <span id="year">2026</span> Nicolas Morganti</p>
+    <a href="#top" class="mono">back to top ↑</a>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      drawPaths && drawPaths(true);
+    });
+
+    // Reveal sections on scroll
+    var reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.04 });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Card glow following the cursor
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Hero background: Monte Carlo paths of a GBM, Euler–Maruyama scheme
+    var drawPaths = (function () {
+      var canvas = document.getElementById('paths');
+      var ctx = canvas.getContext('2d');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var N = 160, M = 26, r = 0.05, sigma = 0.25, T = 1, dt = T / N;
+      var paths = [], step = 0, raf = null, w = 0, h = 0;
+
+      function randn() {
+        var u = 1 - Math.random(), v = Math.random();
+        return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+      }
+      function simulate() {
+        paths = [];
+        for (var m = 0; m < M; m++) {
+          var S = [1];
+          for (var n = 0; n < N; n++) {
+            var s = S[n];
+            S.push(s + r * s * dt + sigma * s * Math.sqrt(dt) * randn()); // Euler–Maruyama step
+          }
+          paths.push(S);
+        }
+      }
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function color(alpha) {
+        var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '45,212,191';
+        return 'rgba(' + accent + ',' + alpha + ')';
+      }
+      function render(upTo) {
+        ctx.clearRect(0, 0, w, h);
+        var lo = 0.45, hi = 1.75;
+        var x = function (n) { return w * 0.40 + (n / N) * w * 0.62; };
+        var y = function (s) { return h * 0.92 - ((s - lo) / (hi - lo)) * h * 0.84; };
+        ctx.lineWidth = 1.2;
+        paths.forEach(function (S, i) {
+          ctx.beginPath();
+          ctx.strokeStyle = color(i % 5 === 0 ? 0.55 : 0.18);
+          for (var n = 0; n <= upTo; n++) { n ? ctx.lineTo(x(n), y(S[n])) : ctx.moveTo(x(n), y(S[n])); }
+          ctx.stroke();
+        });
+        // expected value e^{rt}
+        ctx.beginPath(); ctx.setLineDash([4, 6]); ctx.strokeStyle = color(0.6);
+        for (var n = 0; n <= upTo; n++) { var e = Math.exp(r * n * dt); n ? ctx.lineTo(x(n), y(e)) : ctx.moveTo(x(n), y(e)); }
+        ctx.stroke(); ctx.setLineDash([]);
+      }
+      function animate() {
+        step = Math.min(step + 2, N);
+        render(step);
+        if (step < N) raf = requestAnimationFrame(animate);
+        else setTimeout(function () { simulate(); step = 0; raf = requestAnimationFrame(animate); }, 4000);
+      }
+      function start(redrawOnly) {
+        if (redrawOnly) { render(step); return; }
+        resize(); simulate();
+        step = N; render(N);
+        if (!reduce) { cancelAnimationFrame(raf); setTimeout(function () { simulate(); step = 0; animate(); }, 3000); }
+      }
+      window.addEventListener('resize', function () { resize(); render(step); });
+      start();
+      return start;
+    })();
+  </script>
 </body>
 </html>
