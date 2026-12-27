@@ -187,7 +187,7 @@ h1 {
 .facts span { display: block; font-size: 0.75rem; color: var(--accent); font-family: "JetBrains Mono", monospace; margin-bottom: 6px; text-transform: uppercase; letter-spacing: .06em; }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .card {
   --mx: 50%; --my: 0%;
   position: relative;
